@@ -1,28 +1,44 @@
+
 const axios = require("axios");
 
+let lastRequest = 0;
+let cachedWeather = null;
+
 async function fetchWeather() {
-  const response = await axios.get("https://api.open-meteo.com/v1/forecast", {
-    params: {
-      latitude: 36.75,
-      longitude: 3.06,
-      current_weather: true,
-      hourly: "relative_humidity_2m",
-      timezone: "Africa/Algiers"
-    },
-    timeout: 15000
-  });
+  const now = Date.now();
 
-  const weather = response.data;
-  const current = weather.current_weather;
-  const times = weather.hourly.time;
-  const humidityValues = weather.hourly.relative_humidity_2m;
-  const index = times.indexOf(current.time);
+  if (cachedWeather && now - lastRequest < 60000) {
+    return cachedWeather;
+  }
 
-  return {
-    temperature: current.temperature,
-    humidity: index >= 0 ? humidityValues[index] : humidityValues[humidityValues.length - 1],
-    timestamp: new Date(current.time)
-  };
+  try {
+    const response = await axios.get("https://api.open-meteo.com/v1/forecast", {
+      params: {
+        latitude: 36.75,
+        longitude: 3.06,
+        current: "temperature_2m,relative_humidity_2m",
+        timezone: "Africa/Algiers"
+      },
+      timeout: 20000
+    });
+
+    const current = response.data.current;
+
+    const weather = {
+      temperature: current.temperature_2m,
+      humidity: current.relative_humidity_2m,
+      timestamp: new Date(current.time)
+    };
+
+    cachedWeather = weather;
+    lastRequest = now;
+
+    return weather;
+  } catch (error) {
+    if (cachedWeather) return cachedWeather;
+    throw error;
+  }
 }
 
 module.exports = fetchWeather;
+
