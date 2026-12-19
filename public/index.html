@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Station | IoT Monitor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand"><div class="brand-icon">☁</div><div><p class="eyebrow">IOT SENSOR STATION</p><h1>Weather Monitor</h1></div></div>
+      <div class="location"><span class="live-dot"></span> Algiers, Algeria <span class="status">Live data</span></div>
+    </header>
+    <main>
+      <section class="intro">
+        <div><p class="eyebrow">ENVIRONMENTAL DASHBOARD</p><h2>Weather at a glance</h2><p class="sub">Temperature and humidity readings collected from Open-Meteo and stored in MongoDB.</p></div>
+        <button id="fetchBtn" class="fetch-btn"><span>↻</span> Fetch Now</button>
+      </section>
+      <div id="message" class="message"></div>
+      <section class="metrics">
+        <article class="metric-card temperature"><div class="metric-head"><span>Temperature</span><span class="metric-icon">☀</span></div><div class="metric-value" id="temperature">--<small> °C</small></div><p>Current air temperature</p></article>
+        <article class="metric-card humidity"><div class="metric-head"><span>Relative Humidity</span><span class="metric-icon">◉</span></div><div class="metric-value" id="humidity">--<small> %</small></div><p>Moisture in the air</p></article>
+        <article class="metric-card collected"><div class="metric-head"><span>Last Collection</span><span class="metric-icon">◷</span></div><div class="metric-value time-value" id="lastCollected">--</div><p>Latest stored sensor reading</p></article>
+      </section>
+      <section class="history-card">
+        <div class="section-head"><div><p class="eyebrow">SENSOR HISTORY</p><h2>Readings from the last 24 hours</h2></div><span id="count" class="count">0 readings</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Date &amp; time</th><th>Temperature</th><th>Humidity</th><th>Record</th></tr></thead><tbody id="readings"><tr><td colspan="4" class="empty">Loading readings…</td></tr></tbody></table></div>
+      </section>
+      <footer><span>IoT Weather Monitoring</span><span>Powered by Open-Meteo · Stored with MongoDB</span></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
