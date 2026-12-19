@@ -1,3 +1,4 @@
+
 const express = require("express");
 const Reading = require("../models/Reading");
 const fetchWeather = require("../utils/fetchWeather");
@@ -10,7 +11,13 @@ router.post("/fetch-now", async (req, res) => {
     const reading = await Reading.create(weather);
     res.status(201).json(reading);
   } catch (error) {
-    res.status(500).json({ message: "Unable to fetch and save weather data", error: error.message });
+    console.error("FETCH NOW ERROR:", error.response?.data || error.message);
+
+    res.status(error.response?.status || 500).json({
+      message: "Unable to fetch and save weather data",
+      status: error.response?.status,
+      details: error.response?.data || error.message
+    });
   }
 });
 
@@ -50,6 +57,10 @@ router.delete("/:id", async (req, res) => {
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
+});
+
+module.exports = router;
+
 });
 
 module.exports = router;
