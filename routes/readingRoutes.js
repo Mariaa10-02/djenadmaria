@@ -1,4 +1,3 @@
-
 const express = require("express");
 const Reading = require("../models/Reading");
 const fetchWeather = require("../utils/fetchWeather");
